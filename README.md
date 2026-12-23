@@ -28,12 +28,12 @@ Rustium is an independent Android-focused project inspired by **[horizon-rust/ho
 
 ## What's New in v1.0.0
 
-- 🚀 **Full Read/Write Storage Access Framework (SAF)**: Full read, write, copy, move, rename, and directory deletion support across external storage and file managers.
-- 📁 **Integrated Mini File Manager**: Inside the launcher's **Installed** tab, manage your files directly. Includes **Import Folder** (recursive tree import) and **Export Folder** (compresses to zip for easy backup and export).
-- 🔄 **In-App GitHub Auto-Updater**: Instant GitHub Releases detection on startup, background download with animated progress bar, full changelog viewer, and automatic one-tap `.apk` installation.
-- ⚡ **Performance & Frame Uncapping**: Uncapped framerates up to 260 FPS, Battery Saver mode (60 FPS VSync), PowerVR Rogue 32-bit GL compatibility fallback, Fast Chunk Upload pipeline, and dynamic resolution scaling (25%–100%).
-- 🎮 **Next-Gen Mobile Touch Controls**: 4 control styles including MCPE Bedrock touch scheme, dynamic floating joystick, floating Horizon H menu bubble, custom on-screen button editor with opacity and sizing.
-- 🌐 **Java Multiplayer**: Direct connection to Minecraft Java Edition servers and LAN worlds with online/offline mode support.
+- **Full Read/Write Storage Access Framework (SAF)**: Full read, write, copy, move, rename, and directory deletion support across external storage and file managers.
+- **Integrated Mini File Manager**: Inside the launcher's **Installed** tab, manage your files directly. Includes **Import Folder** (recursive tree import) and **Export Folder** (compresses to zip for easy backup and export).
+- **In-App GitHub Auto-Updater**: Instant GitHub Releases detection on startup, background download with animated progress bar, full changelog viewer, and automatic one-tap `.apk` installation.
+- **Performance & Frame Uncapping**: Uncapped framerates up to 260 FPS, Battery Saver mode (60 FPS VSync), PowerVR Rogue 32-bit GL compatibility fallback, Fast Chunk Upload pipeline, and dynamic resolution scaling (25%–100%).
+- **Next-Gen Mobile Touch Controls**: 4 control styles including MCPE Bedrock touch scheme, dynamic floating joystick, floating Horizon H menu bubble, custom on-screen button editor with opacity and sizing.
+- **Java Multiplayer**: Direct connection to Minecraft Java Edition servers and LAN worlds with online/offline mode support.
 
 ---
 
@@ -55,19 +55,19 @@ Rustium is an independent Android-focused project inspired by **[horizon-rust/ho
 
 ## Key Features
 
-### 🎮 Custom Mobile Controls
+### Custom Mobile Controls
 - **Four Control Styles**: Dynamic Joystick, Fixed D-pad, MCPE Bedrock controls, and Virtual Pointer.
 - **On-Screen Layout Editor**: Freely reposition, resize, and adjust the opacity of every touch widget.
 - **Quick-Action Horizon Menu**: Centered floating menu bubble with instant access to settings, inventory, and perspective toggles.
 - **Hardware Input**: Full support for physical keyboards, mice, Bluetooth controllers, and USB gamepads.
 
-### ⚡ Engine & Rendering
+### Engine & Rendering
 - **Vulkan & GLES Backends**: Optimized Vulkan renderer with fallback to OpenGL ES for legacy 32-bit and PowerVR devices.
 - **Resolution Scaling**: Scale internal render resolution from 25% to 100% to maximize performance on any chipset.
 - **Low-Latency Audio & Haptics**: High-fidelity sound powered by AAudio, with customizable haptic vibration feedback.
 - **Cave & Entity Culling**: Aggressive GPU-driven occlusion culling to sustain smooth frame pacing in complex scenes.
 
-### 📦 Content & File Management
+### Content & File Management
 - **SAF Document Provider**: Direct read & write access for third-party file managers (`content://com.rustium.android.documents`).
 - **One-Tap Folder Import**: Import custom worlds, resource packs, and shader packs directly from phone storage.
 - **Zip Folder Export**: Compress and export any folder directly through Android's system share/file picker.
