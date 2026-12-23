@@ -83,6 +83,8 @@ import androidx.compose.ui.unit.sp
 
 private const val HORIZON_DISCORD_URL = "https://discord.gg/CjyWBu2mC7"
 private const val HORIZON_GITHUB_URL = "https://github.com/GoyDevv/Horizon-Android"
+private const val RUSTIUM_GITHUB_URL = "https://github.com/ayumadeit"
+private const val RUSTIUM_LINKEDIN_URL = "https://www.linkedin.com/in/ayush-linked"
 
 private val PixelCardShape = RoundedCornerShape(8.dp)
 private val PixelButtonShape = RoundedCornerShape(6.dp)
@@ -571,6 +573,8 @@ fun HorizonComposeLauncherApp(
                             onSelectProfile = cycleProfile,
                             onOpenControlEditor = onOpenControlEditor,
                             onJoinDiscord = { openLink(HORIZON_DISCORD_URL) },
+                            onOpenGitHub = { openLink(RUSTIUM_GITHUB_URL) },
+                            onOpenLinkedIn = { openLink(RUSTIUM_LINKEDIN_URL) },
                         )
                         else -> HorizonCatalogPanel(
                             destination = page,
@@ -878,6 +882,8 @@ private fun HorizonSettingsOverview(
     onSelectProfile: () -> Unit,
     onOpenControlEditor: () -> Unit,
     onJoinDiscord: () -> Unit,
+    onOpenGitHub: () -> Unit,
+    onOpenLinkedIn: () -> Unit,
 ) {
     var settingsQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("All") }
@@ -999,6 +1005,90 @@ private fun HorizonSettingsOverview(
             )
         }
         HorizonArchiveMigrationNoticeCard(onJoinDiscord = onJoinDiscord)
+        RustiumAboutCard(
+            onOpenGitHub = onOpenGitHub,
+            onOpenLinkedIn = onOpenLinkedIn,
+        )
+    }
+}
+
+@Composable
+private fun RustiumAboutCard(
+    onOpenGitHub: () -> Unit,
+    onOpenLinkedIn: () -> Unit,
+) {
+    Surface(
+        shape = PixelCardShape,
+        color = ObsidianSurfaceElevated,
+        border = BorderStroke(PixelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "About",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "RUSTIUM",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "An experimental Rust-powered port of Minecraft Java Edition, bringing the block-building experience to Android.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "Inspired by Horizon's Rust-based Minecraft Java Edition PC implementation.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "Java roots. Rust core. Mobile freedom.",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OutlinedButton(
+                    onClick = onOpenGitHub,
+                    shape = PixelButtonShape,
+                    border = BorderStroke(PixelBorderWidth, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Code,
+                        contentDescription = "GitHub",
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("GitHub", style = MaterialTheme.typography.labelLarge)
+                }
+                OutlinedButton(
+                    onClick = onOpenLinkedIn,
+                    shape = PixelButtonShape,
+                    border = BorderStroke(PixelBorderWidth, MaterialTheme.colorScheme.secondary),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Person,
+                        contentDescription = "LinkedIn",
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("LinkedIn", style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
     }
 }
 
