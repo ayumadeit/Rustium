@@ -1,43 +1,52 @@
-# Contributing to Horizon Android
+# Contributing to Rustium
 
-This is an unofficial Android fork of Horizon. Start with small changes and keep
-the upstream attribution and history intact. Read [CONTRIBUTING.md](CONTRIBUTING.md)
-and [AGENTS.md](AGENTS.md) for the engine's rules.
+An experimental Rust-powered port of Minecraft Java Edition, bringing the block-building experience to Android.
 
-Useful contributions include touch input, Android lifecycle/save recovery,
-accessibility, native hardware controllers, resource import/export and profiling
-on real phones. For rendering or performance reports, include the phone, Android
-version, renderer, resolution scale, render distance and APK/source version.
-Emulator FPS does not establish phone performance.
+> **Java roots. Rust core. Mobile freedom.**
 
-[Report an Android bug](https://github.com/ayumadeit/Rustium/issues/new?template=android-bug.yml)
-or send a focused pull request against `android`. Reproduction steps and a short
-video often help more than a large log dump. Do not post account/session files,
-tokens, private server details, signing keys or complete app data.
+Start with small, focused changes and keep the MIT license and third-party notices intact. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for the engine's general rules.
 
-See [Android build instructions](docs/android.md#build-developers-only) for the SDK/NDK setup.
-Game inputs must be prepared from your own Minecraft installation and stay in
-`.local/`. Build products and generated game data never enter Git.
+## What to Contribute
+
+Useful contributions include touch input, Android lifecycle/save recovery, accessibility, native hardware controllers, resource import/export, and profiling on real phones.
+
+For rendering or performance reports, include:
+- Phone model & chipset
+- Android version
+- Graphics backend / renderer (Vulkan or GLES)
+- Resolution scale and render distance
+- APK / source version
+
+Emulator FPS does not establish real-device performance.
+
+## Reporting Bugs & Opening Pull Requests
+
+[Report an Android bug](https://github.com/ayumadeit/Rustium/issues/new?template=android-bug.yml) or open a focused pull request against `main`.
+
+Reproduction steps and a short video often help more than a large log dump. Never post account/session files, tokens, private server details, signing keys, or complete app data.
+
+## Local Build & Checks
+
+See [BUILD.md](BUILD.md) for Android-Studio-free SDK/NDK setup instructions. Game inputs must be prepared from your own Minecraft installation and stay in `.local/`. Build products and generated game data must never enter Git.
 
 ```sh
 python tools/android_build.py --abi arm64-v8a --clippy
 python tools/android_build.py --abi arm64-v8a
-python -m unittest discover -s tests -p test_android_release_audit.py
+python -m unittest discover -s tests -p "test_android*.py"
 python tools/check_public_tree.py
 ```
 
-Touch preferences and the HUD editor live in `crates/horizon-client/src/touch*`;
-standard options widgets in `options_ui.rs`; the Android entry point and launcher
-in `android_main.rs` and `android/`; game bindings in `game/pad.rs` and
-`game/android_input.rs`. Add focused regression tests for input/state changes.
+## Where Things Live
 
-For upstream fixes, review and merge `upstream/main` rather than copying files.
-Keep deployment workflows inactive and update `docs/android-upstream.json`.
-Never merge experimental branches automatically.
+- **Touch preferences & HUD editor**: `crates/horizon-client/src/touch*`
+- **Standard options widgets**: `crates/horizon-client/src/options_ui.rs`
+- **Android entry point & launcher**: `crates/horizon-client/src/android_main.rs`, `crates/horizon-client/src/android/`, and `packaging/android/`
+- **Game bindings**: `crates/horizon-client/src/game/pad.rs` and `crates/horizon-client/src/game/android_input.rs`
 
-`--release-candidate` produces a non-debuggable local APK, remaps personal build
-paths and checks known credential patterns and packaged data paths. This checks
-privacy, not permission to redistribute bundled Minecraft resources. Use
-`--public` for distribution: it filters the generated table bundle, downloads
-original world data/textures from Mojang on the phone, and disables automatic
-agent control. See [publication notes](docs/android-publication.md).
+Add focused regression tests for input and state changes.
+
+## Release & Public Builds
+
+`--release-candidate` produces a non-debuggable local APK, remaps personal build paths, and checks known credential patterns and packaged data paths. This checks privacy, not permission to redistribute bundled Minecraft resources.
+
+Use `--public` for distribution: it filters the generated table bundle, downloads original world data/textures from Mojang on the phone, and disables automatic agent control. See [publication notes](docs/android-publication.md).
