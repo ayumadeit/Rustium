@@ -1,5 +1,3 @@
-[![Sponsor GoyDevv](https://img.shields.io/badge/Sponsor-GoyDevv-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/GoyDevv)
-
 <p align="center">
   <img src="packaging/android/res/drawable-nodpi/launcher_icon.png" width="128" height="128" alt="Rustium launcher icon" />
 </p>
@@ -7,11 +5,10 @@
 # <p align="center">Rustium</p>
 
 <p align="center">
-  <a href="https://github.com/GoyDevv/Horizon-Android/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="Release v1.0.0" /></a>
-  <a href="https://discord.gg/CjyWBu2mC7"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://github.com/GoyDevv/Horizon-Android"><img src="https://img.shields.io/badge/Minecraft%20Java-26.3-5D9C3F?style=for-the-badge&logo=curseforge&logoColor=white" alt="Minecraft Java 26.3" /></a>
-  <a href="https://github.com/GoyDevv/Horizon-Android"><img src="https://img.shields.io/badge/Rust-2024%20(wgpu)-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust 2024" /></a>
-  <a href="https://github.com/GoyDevv/Horizon-Android"><img src="https://img.shields.io/badge/Android-API%2028--35-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 9.0+" /></a>
+  <a href="https://github.com/ayumadeit/Rustium/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/ayumadeit/Rustium"><img src="https://img.shields.io/badge/Minecraft%20Java-26.3-5D9C3F?style=for-the-badge&logo=curseforge&logoColor=white" alt="Minecraft Java 26.3" /></a>
+  <a href="https://github.com/ayumadeit/Rustium"><img src="https://img.shields.io/badge/Rust-2024%20(wgpu)-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust 2024" /></a>
+  <a href="https://github.com/ayumadeit/Rustium"><img src="https://img.shields.io/badge/Android-API%2028--35-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 9.0+" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4527A0?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
@@ -25,7 +22,7 @@ Rustium is an independent Android-focused project inspired by **[horizon-rust/ho
 
 **Android 9+ (API 28–35) · Vulkan 1.0+ / GLES 3.0 · Full SAF Read & Write · In-App GitHub Updater · Material 3 Launcher · 260 FPS Uncapped · Java Multiplayer**
 
-[Rustium source and builds](https://github.com/ayumadeit/rustium) · [Discord](https://discord.gg/CjyWBu2mC7) · [Build Guide](docs/android.md) · [Contributing](CONTRIBUTING_ANDROID.md) · [Report Bug](https://github.com/GoyDevv/Horizon-Android/issues)
+[Rustium source and builds](https://github.com/ayumadeit/Rustium) · [Build Guide](BUILD.md) · [Contributing](CONTRIBUTING_ANDROID.md) · [Report Bug](https://github.com/ayumadeit/Rustium/issues)
 
 ---
 
@@ -71,7 +68,7 @@ Rustium is an independent Android-focused project inspired by **[horizon-rust/ho
 - **Cave & Entity Culling**: Aggressive GPU-driven occlusion culling to sustain smooth frame pacing in complex scenes.
 
 ### 📦 Content & File Management
-- **SAF Document Provider**: Direct read & write access for third-party file managers (`content://com.goydevv.horizon.documents`).
+- **SAF Document Provider**: Direct read & write access for third-party file managers (`content://com.rustium.android.documents`).
 - **One-Tap Folder Import**: Import custom worlds, resource packs, and shader packs directly from phone storage.
 - **Zip Folder Export**: Compress and export any folder directly through Android's system share/file picker.
 - **Sandboxed Modding**: Support for native Horizon `.hmod` sandboxed content packages.

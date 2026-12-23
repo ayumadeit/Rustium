@@ -81,8 +81,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private const val HORIZON_DISCORD_URL = "https://discord.gg/CjyWBu2mC7"
-private const val HORIZON_GITHUB_URL = "https://github.com/GoyDevv/Horizon-Android"
+private const val HORIZON_GITHUB_URL = "https://github.com/ayumadeit/Rustium"
 private const val RUSTIUM_GITHUB_URL = "https://github.com/ayumadeit"
 private const val RUSTIUM_LINKEDIN_URL = "https://www.linkedin.com/in/ayush-linked"
 
@@ -348,7 +347,7 @@ fun AnimatedMaterialYouAuroraBackground(modifier: Modifier = Modifier) {
 
 @Composable
 fun HorizonArchiveMigrationNoticeCard(
-    onJoinDiscord: () -> Unit,
+    onOpenGitHub: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -373,14 +372,14 @@ fun HorizonArchiveMigrationNoticeCard(
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Text(
-                    text = "ARCHIVING SOON • MOVING TO DIAMOND LAUNCHER",
+                    text = "RUSTIUM • ANDROID PORT",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Horizon Android will soon be archived and replaced by Diamond Launcher.",
+                    text = "Java roots. Rust core. Mobile freedom.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 2,
@@ -388,7 +387,7 @@ fun HorizonArchiveMigrationNoticeCard(
                 )
             }
             Button(
-                onClick = onJoinDiscord,
+                onClick = onOpenGitHub,
                 modifier = Modifier.heightIn(min = 44.dp),
                 shape = PixelButtonShape,
                 colors = ButtonDefaults.buttonColors(
@@ -398,7 +397,7 @@ fun HorizonArchiveMigrationNoticeCard(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
             ) {
                 Text(
-                    text = "Join Discord",
+                    text = "GitHub",
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
@@ -553,7 +552,6 @@ fun HorizonComposeLauncherApp(
                             onOpenControlEditor = onOpenControlEditor,
                             onOpenCompiler = { currentPage = HorizonDestination.Compiler },
                             onOpenMods = { currentPage = HorizonDestination.Mods },
-                            onJoinDiscord = { openLink(HORIZON_DISCORD_URL) },
                             onOpenGitHub = { openLink(HORIZON_GITHUB_URL) },
                         )
                         HorizonDestination.Compiler -> HorizonCompilerWorkbench(
@@ -572,7 +570,6 @@ fun HorizonComposeLauncherApp(
                             onCycleFps = cycleFps,
                             onSelectProfile = cycleProfile,
                             onOpenControlEditor = onOpenControlEditor,
-                            onJoinDiscord = { openLink(HORIZON_DISCORD_URL) },
                             onOpenGitHub = { openLink(RUSTIUM_GITHUB_URL) },
                             onOpenLinkedIn = { openLink(RUSTIUM_LINKEDIN_URL) },
                         )
@@ -602,7 +599,6 @@ private fun HorizonPlayDashboard(
     onOpenControlEditor: () -> Unit,
     onOpenCompiler: () -> Unit,
     onOpenMods: () -> Unit,
-    onJoinDiscord: () -> Unit,
     onOpenGitHub: () -> Unit,
 ) {
     Column(
@@ -737,10 +733,10 @@ private fun HorizonPlayDashboard(
             }
         }
 
-        // 2. Mandatory Archive & Migration Notice Banner with working Join Discord CTA
-        HorizonArchiveMigrationNoticeCard(onJoinDiscord = onJoinDiscord)
+        // 2. Rustium Project Notice Banner
+        HorizonArchiveMigrationNoticeCard(onOpenGitHub = onOpenGitHub)
 
-        // 3. 2-Column Obsidian Bento Grid (Left: What's New + Discord/GitHub; Right: Mod Loader & Compiler)
+        // 3. 2-Column Obsidian Bento Grid (Left: What's New + GitHub; Right: Mod Loader & Compiler)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -780,13 +776,6 @@ private fun HorizonPlayDashboard(
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(
-                            onClick = onJoinDiscord,
-                            modifier = Modifier.heightIn(min = 44.dp),
-                            shape = PixelButtonShape,
-                        ) {
-                            Text("Join Discord", style = MaterialTheme.typography.labelLarge)
-                        }
                         FilledTonalButton(
                             onClick = onOpenGitHub,
                             modifier = Modifier.heightIn(min = 44.dp),
@@ -881,7 +870,6 @@ private fun HorizonSettingsOverview(
     onCycleFps: () -> Unit,
     onSelectProfile: () -> Unit,
     onOpenControlEditor: () -> Unit,
-    onJoinDiscord: () -> Unit,
     onOpenGitHub: () -> Unit,
     onOpenLinkedIn: () -> Unit,
 ) {
@@ -1004,7 +992,6 @@ private fun HorizonSettingsOverview(
                 onClick = entry.onClick,
             )
         }
-        HorizonArchiveMigrationNoticeCard(onJoinDiscord = onJoinDiscord)
         RustiumAboutCard(
             onOpenGitHub = onOpenGitHub,
             onOpenLinkedIn = onOpenLinkedIn,
