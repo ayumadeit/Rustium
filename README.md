@@ -16,7 +16,7 @@ An experimental Rust-powered port of Minecraft Java Edition, bringing the block-
 
 > **Java roots. Rust core. Mobile freedom.**
 
-Rustium is an independent Android-focused project inspired by **[Minecraft Rust Launcher for PC by Horizon dev](https://github.com/horizon-rust/horizon)**, bringing a native Rust/`wgpu` Minecraft: Java Edition experience to Android with a Rustium identity, multi-ABI builds, and developer links in the launcher.
+Rustium is an independent Android-focused project inspired by **[Horizon Launcher](https://github.com/horizon-rust/horizon)** for PC, bringing a native Rust/`wgpu` Minecraft: Java Edition experience to Android with a Rustium identity, multi-ABI builds, and developer links in the launcher.
 
 > **Upstream & Source Attribution:** Rustium is inspired by [horizon-rust/horizon](https://github.com/horizon-rust/horizon) for PC, and **Minecraft Java source code** ([WangTingZheng/mcp940](https://github.com/WangTingZheng/mcp940)) was used for this build. The MIT license and third-party notices are retained. Rustium is not an official Minecraft or Mojang product and is not affiliated with Mojang Studios or Microsoft.
 
