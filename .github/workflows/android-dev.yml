@@ -1,9 +1,9 @@
-name: Android dev APKs
-run-name: Android dev · ${{ github.sha }}
+name: Rustium Android Build
+run-name: Rustium Android · ${{ github.sha }}
 
 on:
   push:
-    branches: [android, controls-overhaul-zip]
+    branches: [main, rustium-android-release, android]
     paths:
       - 'crates/**'
       - 'Cargo.toml'
@@ -19,10 +19,27 @@ on:
       - 'THIRD_PARTY_NOTICES.md'
   workflow_dispatch:
     inputs:
-      all_abis:
-        description: Also build ARMv7, x86 and x86_64
+      abi:
+        description: Target Android ABI(s) to build
+        type: choice
+        options:
+          - all
+          - arm64-v8a
+          - armeabi-v7a
+          - x86
+          - x86_64
+        default: all
+      build_universal:
+        description: Also package a universal APK when building all ABIs
         type: boolean
         default: true
+      build_type:
+        description: Build type (debug uses debug signing if release secrets are absent)
+        type: choice
+        options:
+          - debug
+          - release
+        default: debug
 
 permissions:
   contents: read
@@ -32,14 +49,12 @@ concurrency:
 
 jobs:
   build:
-    # Never expose a signing secret to pull requests or arbitrary dispatch refs.
-    if: github.ref == 'refs/heads/android' || github.ref == 'refs/heads/controls-overhaul-zip'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        abi: ${{ fromJSON(inputs.all_abis && '["arm64-v8a","armeabi-v7a","x86","x86_64"]' || '["arm64-v8a"]') }}
+        abi: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.abi != 'all' && format('["{0}"]', inputs.abi) || '["arm64-v8a","armeabi-v7a","x86","x86_64"]') }}
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
@@ -71,7 +86,8 @@ jobs:
               password = os.environ['RELEASE_KEYSTORE_PASSWORD']
               alias = os.environ['RELEASE_KEY_ALIAS']
           else:
-              raise SystemExit('Set ANDROID_KEYSTORE_BASE64 (or ANDROID_DEV_KEYSTORE_BASE64); see docs/android-dev-builds.md')
+              print('No signing secrets configured; falling back to Gradle debug signing.')
+              raise SystemExit(0)
           path = Path('.local/android/ci.keystore')
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_bytes(base64.b64decode(value, validate=True))
@@ -143,7 +159,7 @@ jobs:
           out = Path('dist')
           out.mkdir()
           sha, abi = os.environ['GITHUB_SHA'], os.environ['ABI']
-          name = f'Horizon-Android-dev.{os.environ["GITHUB_RUN_NUMBER"]}.{sha[:12]}-{abi}.apk'
+          name = f'rustium-android-{abi}.apk'
           apk = out / name
           shutil.copyfile(Path('.local/android/apk') / abi / 'horizon-android-public.apk', apk)
           (out / 'SHA256SUMS.txt').write_text(f'{hashlib.sha256(apk.read_bytes()).hexdigest()}  {name}\n')
