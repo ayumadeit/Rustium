@@ -15,9 +15,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4527A0?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
-Rustium is an independent Android-focused rebrand and downstream fork of **Horizon Android**, a native Rust/`wgpu` client targeting Minecraft: Java Edition 26.3. It aims to bring that client to Android with a Rustium identity, multi-ABI builds and developer links in the launcher.
+An experimental Rust-powered port of Minecraft Java Edition, bringing the block-building experience to Android.
 
-> **Upstream attribution:** Rustium is based on [Horizon Android by GoyDevv](https://github.com/GoyDevv/Horizon-Android). The upstream MIT license and third-party notices are retained. Rustium is not affiliated with Mojang or Microsoft.
+> **Java roots. Rust core. Mobile freedom.**
+
+Rustium is an independent Android-focused rebrand and downstream fork of **Horizon Android**, a native Rust/`wgpu` client targeting Minecraft: Java Edition 26.3. It aims to bring that client to Android with a Rustium identity, multi-ABI builds, and developer links in the launcher.
+
+> **Upstream attribution:** Rustium is based on [Horizon Android by GoyDevv](https://github.com/GoyDevv/Horizon-Android). The upstream MIT license and third-party notices are retained. Rustium is not an official Minecraft or Mojang product and is not affiliated with Mojang Studios or Microsoft.
 
 **Android 9+ (API 28–35) · Vulkan 1.0+ / GLES 3.0 · Full SAF Read & Write · In-App GitHub Updater · Material 3 Launcher · 260 FPS Uncapped · Java Multiplayer**
 
