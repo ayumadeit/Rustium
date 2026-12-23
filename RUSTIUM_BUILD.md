@@ -2,11 +2,7 @@
 
 ## What this source tree is
 
-Rustium is a branded downstream fork of Horizon Android by GoyDevv. The
-underlying project is a native Rust/wgpu Android client targeting Minecraft:
-Java Edition 26.3. It is not a general-purpose launcher for arbitrary Java
-Edition versions or Java mod loaders. Keep upstream attribution, the MIT
-license, and `THIRD_PARTY_NOTICES.md` intact.
+Rustium is an Android-focused project inspired by [horizon-rust/horizon: Minecraft 26.3 rewritten in Rust.](https://github.com/horizon-rust/horizon) for **PC**, and **Minecraft Java source code** ([WangTingZheng/mcp940](https://github.com/WangTingZheng/mcp940)) was used for this build. The underlying project is a native Rust/wgpu Android client targeting Minecraft: Java Edition 26.3. It is not a general-purpose launcher for arbitrary Java Edition versions or Java mod loaders. Keep the MIT license and `THIRD_PARTY_NOTICES.md` intact.
 
 ## Rustium branding changes
 
