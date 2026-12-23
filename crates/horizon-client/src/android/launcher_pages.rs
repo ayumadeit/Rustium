@@ -1640,7 +1640,7 @@ impl Launcher {
                 let bento_y = notice_y + notice_h + v_gap;
                 let bento_h = (total_avail_h - hero_h - notice_h - v_gap * 2.0).max(94.0);
 
-                // Mandatory Archive & Migration Notice: Horizon Android -> Diamond Launcher + Discord CTA
+                // Rustium Project Notice Banner
                 ui.rounded(content_x, notice_y, content_w, notice_h, 8.0, mc_diamond_soft());
                 ui.stroke_rounded(content_x, notice_y, content_w, notice_h, 8.0, 2.0, mc_diamond_accent());
                 let (disc_r, text_w) = if narrow_play {
@@ -1667,7 +1667,7 @@ impl Launcher {
                     notice_y + 6.0,
                     text_w,
                     mc_diamond_accent(),
-                    "ARCHIVING SOON • MOVING TO DIAMOND LAUNCHER",
+                    "RUSTIUM • ANDROID PORT",
                 );
                 ui.text_clipped(
                     Face::Regular,
@@ -1676,7 +1676,7 @@ impl Launcher {
                     notice_y + 23.0,
                     text_w,
                     my3_text(),
-                    "Horizon Android will soon be archived and replaced by Diamond Launcher.",
+                    "Java roots. Rust core. Mobile freedom.",
                 );
                 ui.rounded(disc_r[0], disc_r[1], disc_r[2], disc_r[3], 6.0, my3_accent());
                 ui.stroke_rounded(
@@ -1693,9 +1693,9 @@ impl Launcher {
                     12.0,
                     disc_r,
                     my3_on_accent(),
-                    "Join Discord",
+                    "GitHub",
                 );
-                self.targets.push((disc_r, Action::Discord));
+                self.targets.push((disc_r, Action::Repository));
 
                 // 1. Obsidian Minecraft Hero Banner Card with crisp 2px pixel frame & Split Button CTA
                 ui.m3_tonal_card(content_x, card_y, content_w, hero_h, 18.0, true);
@@ -1955,20 +1955,12 @@ impl Launcher {
                     );
                 }
 
-                // Single integrated Community Tonal Pill Row inside Left Bento Card (no duplicate Discord!)
+                // Single integrated Community Tonal Pill Row inside Left Bento Card
                 let comm_y = bento_y + bento_h - 42.0;
                 button(
                     &mut ui,
                     &mut self.targets,
                     [content_x + 14.0, comm_y, 98.0, 34.0],
-                    "Discord",
-                    Action::Discord,
-                    false,
-                );
-                button(
-                    &mut ui,
-                    &mut self.targets,
-                    [content_x + 118.0, comm_y, 98.0, 34.0],
                     "GitHub",
                     Action::Repository,
                     false,
@@ -2582,14 +2574,6 @@ impl Launcher {
                     [w - 118.0, h - 38.0, 92.0, 28.0],
                     "GitHub",
                     Action::Repository,
-                    false,
-                );
-                button(
-                    &mut ui,
-                    &mut self.targets,
-                    [w - 222.0, h - 38.0, 96.0, 28.0],
-                    "Discord",
-                    Action::Discord,
                     false,
                 );
             }
@@ -7740,11 +7724,10 @@ impl Launcher {
                 .into();
             }
             Some(Action::Discord) => {
-                self.catalog.status = if crate::platform::open_url("https://discord.gg/CjyWBu2mC7")
-                {
-                    "Discord opened in browser."
+                self.catalog.status = if crate::platform::open_repository() {
+                    "Repository opened in browser."
                 } else {
-                    "No browser available to open Discord."
+                    "No browser available to open the repository."
                 }
                 .into();
             }
