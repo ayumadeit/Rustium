@@ -1,0 +1,672 @@
+@import "tailwindcss";
+
+@theme {
+  --color-twilight: var(--c120B16);
+  --color-twilight-deep: var(--c0B070E);
+  --color-plum-surface: var(--c1A1021);
+  --color-plum-elevated: var(--c25162E);
+  --color-plum-border: #3a2342;
+  --color-sakura: var(--cF26C9C);
+  --color-sakura-hover: #ff8cb6;
+  --color-blossom: var(--cFFC0D8);
+  --color-lantern: #ffc978;
+  --color-pearl: var(--cF9F0F4);
+  --color-mauve-muted: var(--cB9A3B5);
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--c120B16);
+    color: var(--cF9F0F4);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--c120B16);
+    color: var(--cF9F0F4);
+    letter-spacing: 0.01em;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cFFA8C8);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+}
+
+.sakura-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(var(--rFFC0D8), 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--rFFC0D8), 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(
+      ellipse 68% 52% at 50% 38%,
+      rgba(var(--rF26C9C), 0.2) 0%,
+      rgba(155, 58, 108, 0.1) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 42% 38% at 74% 18%,
+      rgba(255, 201, 120, 0.09) 0%,
+      transparent 70%
+    );
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dreamy starfield with pink, pearl, and warm lantern-gold pixel stars */
+.star-sky {
+  background-image:
+    radial-gradient(1.5px 1.5px at 7% 14%, rgba(var(--rF9F0F4), 0.65) 50%, transparent 100%),
+    radial-gradient(2px 2px at 19% 28%, rgba(var(--rFFC0D8), 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 31% 11%, rgba(var(--rF9F0F4), 0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 26%, rgba(255, 201, 120, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 58% 15%, rgba(var(--rF9F0F4), 0.45) 50%, transparent 100%),
+    radial-gradient(2px 2px at 71% 22%, rgba(var(--rFFC0D8), 0.58) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 86% 12%, rgba(var(--rF9F0F4), 0.62) 50%, transparent 100%),
+    radial-gradient(1px 1px at 13% 48%, rgba(var(--rFFC0D8), 0.38) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 46%, rgba(255, 201, 120, 0.44) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 40%, rgba(var(--rF9F0F4), 0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 93% 34%, rgba(var(--rFFC0D8), 0.42) 50%, transparent 100%);
+}
+
+.voxel-dither-mask {
+  background-image:
+    radial-gradient(rgba(var(--r120B16), 0.88) 1px, transparent 1px),
+    radial-gradient(rgba(var(--r120B16), 0.5) 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.star-twinkle {
+  animation: star-twinkle 4.2s ease-in-out infinite;
+}
+
+/* Staggered hero entrance (GPU compositor only) */
+@keyframes rustium-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: rustium-rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft breathing glow */
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.68;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, -6px, 0);
+  }
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+/* Flowing twilight rose & berry wave drift underneath halftone dither */
+@keyframes wave-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -22px, 0) scale(1.1);
+  }
+}
+
+@keyframes wave-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-44px, 16px, 0) scale(1.08);
+  }
+}
+
+.animate-wave-a {
+  animation: wave-drift-a 14s ease-in-out infinite;
+}
+
+.animate-wave-b {
+  animation: wave-drift-b 18s ease-in-out infinite;
+}
+
+/* Slow dreamy drift on layered voxel clouds */
+@keyframes cloud-drift-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(30px, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-26px, 0, 0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 24s ease-in-out infinite;
+}
+
+.animate-cloud-alt {
+  animation: cloud-drift-alt 28s ease-in-out infinite;
+}
+
+/* Gently drifting & tumbling sakura blossom petals */
+@keyframes sakura-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 36px), 46vh, 0) rotate(145deg);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--end-x, -18px), 108vh, 0) rotate(290deg);
+  }
+}
+
+.animate-sakura-fall {
+  animation: sakura-fall var(--petal-dur, 18s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+/* Cute glowing lantern fireflies floating lazily */
+@keyframes firefly-float {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate3d(var(--ff-x, 18px), -22px, 0) scale(1.15);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate3d(calc(var(--ff-x, 18px) * -0.6), -42px, 0) scale(0.95);
+  }
+}
+
+.animate-firefly {
+  animation: firefly-float var(--ff-dur, 11s) ease-in-out infinite;
+  animation-delay: var(--ff-delay, 0s);
+}
+
+/* Gentle moonlight sway */
+@keyframes moon-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-moon-bob {
+  animation: moon-bob 7s ease-in-out infinite;
+}
+
+/* Rising soft pink & golden sparks along horizons */
+@keyframes blossom-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 14px), -160px, 0) scale(0.4);
+  }
+}
+
+.animate-blossom-rise {
+  animation: blossom-rise var(--ember-dur, 9.5s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+/* Pipeline connector energy flow */
+@keyframes flow-x {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flow-y {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 200%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-flow-x {
+  animation: flow-x 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-flow-y {
+  animation: flow-y 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Lightbox open + image crossfade */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-lightbox-in {
+  animation: lightbox-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft pearlescent sheen for primary sakura CTAs */
+.sakura-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sakura-btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 240, 248, 0.42) 48%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.sakura-btn-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Pointer-following sakura-and-lantern spotlight surface */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--rF26C9C), 0.16),
+    rgba(255, 201, 120, 0.05) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Gentle animated shimmer across display highlight words */
+@keyframes text-sakura-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-sakura-text {
+  background-size: 200% auto;
+  animation: text-sakura-shift 7s ease-in-out infinite;
+}
+
+/* Smooth multipage enter transition */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-in {
+  animation: page-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cute mob idle motions */
+@keyframes mob-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes mob-bounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1) scaleX(1);
+  }
+  18% {
+    transform: translate3d(0, 2px, 0) scaleY(0.86) scaleX(1.1);
+  }
+  46% {
+    transform: translate3d(0, -14px, 0) scaleY(1.08) scaleX(0.94);
+  }
+  74% {
+    transform: translate3d(0, 0, 0) scaleY(0.92) scaleX(1.06);
+  }
+}
+
+@keyframes mob-hop {
+  0%, 70%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  82% {
+    transform: translate3d(0, -11px, 0) rotate(-3deg);
+  }
+  92% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+}
+
+@keyframes mob-wander-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes mob-pop {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  28% {
+    transform: scale(1.18, 0.84) translate3d(0, 4px, 0);
+  }
+  58% {
+    transform: scale(0.92, 1.14) translate3d(0, -24px, 0);
+  }
+  82% {
+    transform: scale(1.06, 0.96) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wing-left {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes wing-right {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes reaction-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(var(--rx, 0px), -18px, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--rx, 0px), -54px, 0) scale(0.75);
+  }
+}
+
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(-50%, -2px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -10px, 0) scale(0.96);
+  }
+}
+
+.animate-mob-float {
+  animation: mob-float 3.4s ease-in-out infinite;
+}
+
+.animate-mob-bounce {
+  animation: mob-bounce 2.8s ease-in-out infinite;
+}
+
+.animate-mob-hop {
+  animation: mob-hop 3.6s ease-in-out infinite;
+}
+
+.animate-mob-wander {
+  animation: mob-wander-sway 2.6s ease-in-out infinite;
+}
+
+.animate-mob-pop {
+  animation: mob-pop 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-wing-left {
+  animation: wing-left 0.32s ease-in-out infinite;
+}
+
+.animate-wing-right {
+  animation: wing-right 0.32s ease-in-out infinite;
+}
+
+.animate-reaction-burst {
+  animation: reaction-burst 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-pop {
+  animation: toast-pop 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base,
+  .hero-enter,
+  .animate-page-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .star-twinkle,
+  .animate-glow-breathe,
+  .animate-wave-a,
+  .animate-wave-b,
+  .animate-cloud-slow,
+  .animate-cloud-alt,
+  .animate-sakura-fall,
+  .animate-firefly,
+  .animate-moon-bob,
+  .animate-blossom-rise,
+  .animate-flow-x,
+  .animate-flow-y,
+  .animate-lightbox-in,
+  .animate-sakura-text,
+  .animate-mob-float,
+  .animate-mob-bounce,
+  .animate-mob-hop,
+  .animate-mob-wander,
+  .animate-mob-pop,
+  .animate-wing-left,
+  .animate-wing-right,
+  .animate-reaction-burst,
+  .animate-toast-pop {
+    animation: none;
+  }
+  .star-twinkle {
+    opacity: 0.7;
+  }
+  .sakura-btn-sheen::after,
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+/* Ocean scenery behind every page */
+.ocean { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(#0e5d7d, #073a52 40%, #031a28); }
+.rays { position: absolute; inset: -10% -10% 30%; background: repeating-linear-gradient(105deg, transparent 0 7%, rgba(170,240,255,.09) 9% 11%, transparent 14% 19%); mask-image: linear-gradient(#000, transparent); animation: rays 12s ease-in-out infinite alternate; }
+.swim { position: absolute; left: 0; opacity: .7; animation: swim linear infinite; }
+.swim-left { animation-direction: reverse; }
+.swim-left svg { transform: scaleX(-1); }
+.bob { animation: bob 4s ease-in-out infinite; }
+.bubble { position: absolute; bottom: -20px; border: 2px solid rgba(200,245,255,.5); animation: rise linear infinite; }
+.kelp { position: absolute; bottom: 20px; width: 12px; background: repeating-linear-gradient(#2f7d5b 0 12px, #4caf7a 12px 24px); transform-origin: bottom; animation: sway 5s ease-in-out infinite alternate; opacity: .65; }
+.reef { position: absolute; inset: auto 0 22px; display: flex; justify-content: space-between; align-items: flex-end; opacity: .85; }
+.reef svg { flex-shrink: 1; min-width: 0; }
+.seabed { position: absolute; inset: auto 0 0; height: 28px; background: repeating-linear-gradient(90deg, #b9a874 0 14px, #a8966a 14px 28px, #c6b684 28px 42px); opacity: .8; }
+@keyframes swim { from { transform: translateX(-200px); } to { transform: translateX(100vw); } }
+@keyframes bob { 50% { transform: translateY(-18px) rotate(-3deg); } }
+@keyframes rise { to { transform: translateY(-110vh); } }
+@keyframes sway { from { transform: skewX(-7deg); } to { transform: skewX(7deg); } }
+@keyframes rays { to { transform: translateX(6%); } }
+@media (prefers-reduced-motion: reduce) { .swim, .bob, .kelp, .rays { animation: none; } .swim { left: 70%; } .bubble { display: none; } }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: surface 1.2s ease-out, drift 30s ease-in-out 1.2s infinite alternate; }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,26,40,.85), rgba(3,26,40,.45) 55%, rgba(3,26,40,.22)); }
+@keyframes surface { from { opacity: 0; } }
+@keyframes drift { to { transform: scale(1.07); } }
+@media (max-width: 640px) { .shade { background: rgba(3,26,40,.72); } }
+@media (prefers-reduced-motion: reduce) { .scene { animation: none; } }
+/* Let the ocean show through full-width sections */
+main section { background-color: transparent !important; }
+
+:root { --c120B16: #04202E; --r120B16: 4,32,46; --c0B070E: #02131D; --r0B070E: 2,19,29; --c1A1021: #072A3A; --r1A1021: 7,42,58; --c1C1224: #082C3D; --r1C1224: 8,44,61; --c25162E: #0D3A4D; --r25162E: 13,58,77; --c2C1A38: #11475C; --r2C1A38: 17,71,92; --c140C1A: #052432; --r140C1A: 5,36,50; --cF26C9C: #2FD3C4; --rF26C9C: 47,211,196; --cFFA8C8: #8FF0E4; --rFFA8C8: 143,240,228; --cFFC0D8: #A8E6F0; --rFFC0D8: 168,230,240; --cC84A8B: #1C8FB0; --rC84A8B: 28,143,176; --cF9F0F4: #EEFAFF; --rF9F0F4: 238,250,255; --cB9A3B5: #A9CBD6; --rB9A3B5: 169,203,214; --c160D21: #06283A; --r160D21: 6,40,58; --c341736: #0A4560; --r341736: 10,69,96; --c5D2448: #11708A; --r5D2448: 17,112,138; --c241326: #0B3142; --r241326: 11,49,66; --c0D0916: #021019; --r0D0916: 2,16,25; --c1C112B: #052436; --r1C112B: 5,36,54; --c2D1838: #0A3C52; --r2D1838: 10,60,82; --c140D1B: #041C28; --r140D1B: 4,28,40; --c26142C: #08303F; --r26142C: 8,48,63; }
+:root[data-theme="twilight"] { --c120B16: #120B16; --r120B16: 18,11,22; --c0B070E: #0B070E; --r0B070E: 11,7,14; --c1A1021: #1A1021; --r1A1021: 26,16,33; --c1C1224: #1C1224; --r1C1224: 28,18,36; --c25162E: #25162E; --r25162E: 37,22,46; --c2C1A38: #2C1A38; --r2C1A38: 44,26,56; --c140C1A: #140C1A; --r140C1A: 20,12,26; --cF26C9C: #F26C9C; --rF26C9C: 242,108,156; --cFFA8C8: #FFA8C8; --rFFA8C8: 255,168,200; --cFFC0D8: #FFC0D8; --rFFC0D8: 255,192,216; --cC84A8B: #C84A8B; --rC84A8B: 200,74,139; --cF9F0F4: #F9F0F4; --rF9F0F4: 249,240,244; --cB9A3B5: #B9A3B5; --rB9A3B5: 185,163,181; --c160D21: #160D21; --r160D21: 22,13,33; --c341736: #341736; --r341736: 52,23,54; --c5D2448: #5D2448; --r5D2448: 93,36,72; --c241326: #241326; --r241326: 36,19,38; --c0D0916: #0D0916; --r0D0916: 13,9,22; --c1C112B: #1C112B; --r1C112B: 28,17,43; --c2D1838: #2D1838; --r2D1838: 45,24,56; --c140D1B: #140D1B; --r140D1B: 20,13,27; --c26142C: #26142C; --r26142C: 38,20,44; }
+.scenery { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #120b16; }
+.aurora { position: absolute; width: 90vw; height: 55vh; border-radius: 50%; filter: blur(70px); }
+.moon { position: absolute; right: 8%; top: 96px; width: 34px; height: 34px; border-radius: 50%; box-shadow: -9px 7px 0 0 #f3e2c4; opacity: .85; }
+.island { position: absolute; height: auto; opacity: .5; animation: bob 11s ease-in-out infinite; }
+.lantern { position: absolute; bottom: -30px; width: 9px; height: 12px; background: #ffc978; box-shadow: 0 0 14px 4px rgba(255,170,100,.4); animation: lantern linear infinite; }
+.ridge { position: absolute; inset: auto 0 0; height: 110px; background: #3a1f3c; opacity: .6; clip-path: polygon(0 60%,8% 60%,8% 40%,17% 40%,17% 62%,29% 62%,29% 30%,38% 30%,38% 55%,52% 55%,52% 70%,63% 70%,63% 38%,74% 38%,74% 18%,82% 18%,82% 48%,91% 48%,91% 34%,100% 34%,100% 100%,0 100%); }
+@keyframes lantern { from { opacity: 0; } 10%, 75% { opacity: .85; } to { transform: translate(40px,-108vh); opacity: 0; } }
+:root:not([data-theme="twilight"]) .magma { display: none; }
+@media (prefers-reduced-motion: reduce) { .island { animation: none; } .lantern { display: none; } }
