@@ -1,0 +1,34 @@
+name: Feature Request
+description: Suggest an improvement, launcher capability, or platform enhancement for Rustium.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Rustium**!
+        Prefer not to use GitHub? You can also submit ideas via the [Rustium Feedback Form](https://forms.gle/3GmRaMZU6wW4mR147).
+
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Rustium does this affect?
+      placeholder: e.g. Launcher, Controls (Touch/HID), Rendering, Mods/Shaders, Docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Clearly describe what you'd like to see added or improved.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would this help?
+      description: Explain the use case or device problem this solves.
+    validations:
+      required: false
