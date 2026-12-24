@@ -22,6 +22,10 @@ export function Compatibility() {
               <p className="mt-4 text-base leading-relaxed text-[var(--cB9A3B5)]">
                 Rustium brings the Rust-powered Minecraft Java Edition implementation to Android, with touch controls and layouts for different screen sizes.
               </p>
+              <p className="mt-4 rounded-xl border border-[var(--cFFC0D8)]/14 bg-[var(--c1A1021)]/80 p-4 text-sm leading-relaxed text-[var(--cB9A3B5)]">
+                <strong className="font-semibold text-[var(--cF9F0F4)]">Before installing:</strong>{' '}
+                check your processor type (ABI) using <span className="text-[var(--cFFA8C8)]">CPU-Z</span> or simply search Google for your device model. Once the Rustium launcher is installed, you’ll be redirected to the <span className="text-[var(--cFFA8C8)]">Horizon</span> platform to download Minecraft: Java Edition — after that finishes, you can launch it and play.
+              </p>
             </div>
           </Reveal>
 

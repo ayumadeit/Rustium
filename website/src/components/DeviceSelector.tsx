@@ -50,10 +50,10 @@ const PICK: Record<ArchId, string> = {
 };
 
 const STEPS = [
-  ['Check your chip', 'Open a device info app such as CPU-Z and look for the supported ABI. Use the first one listed.'],
-  ['Download the APK', 'Tap the download button above — your build starts directly from the official GitHub release.'],
-  ['Allow the install', 'Open the file. If Android asks, allow your browser or file manager to install unknown apps.'],
-  ['Play', 'Install, open Rustium and choose Singleplayer or Multiplayer. You can turn the install permission off again.'],
+  ['Check your processor type', 'Use a device info app like CPU-Z to check your supported ABI, or simply search Google for your phone model’s processor/ABI before picking an APK.'],
+  ['Download the APK', 'Pick the matching chip tab above — your build downloads directly from the official GitHub release.'],
+  ['Allow & install', 'Open the APK file. If Android asks, allow your browser or file manager to install unknown apps, then install the Rustium launcher.'],
+  ['Download Java Edition & play', 'After installing the Rustium launcher, you’ll be redirected to the Horizon platform to download Minecraft: Java Edition. Once it finishes, launch it and play!'],
 ];
 
 const card = 'rounded-2xl border border-[var(--cFFC0D8)]/15 bg-[var(--c1A1021)]/90 p-6';

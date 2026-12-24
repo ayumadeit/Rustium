@@ -45,8 +45,8 @@ const DOC_SECTIONS: DocSection[] = [
       'Choose the right build for your device architecture, verify requirements, and complete first-time setup cleanly.',
     items: [
       {
-        heading: '1. Check your device ABI & requirements',
-        body: 'Rustium builds target Android 9.0 (Pie) or newer with at least 3 GB system RAM, 2.5 GB free storage, and an OpenGL ES 3.0 compatible GPU (Vulkan 1.0 supported but not mandatory).',
+        heading: '1. Check your processor type & requirements',
+        body: 'Before installing, check your device’s processor/ABI using CPU-Z or simply search Google for your phone model. Rustium targets Android 9.0 (Pie) or newer with at least 3 GB system RAM, 2.5 GB free storage, and an OpenGL ES 3.0 compatible GPU (Vulkan 1.0 supported but not mandatory).',
         points: [
           'ARM64 (arm64-v8a): Recommended for almost all modern 64-bit phones and tablets.',
           'ARMv7 (armeabi-v7a): For older 32-bit ARM devices.',
@@ -54,12 +54,13 @@ const DOC_SECTIONS: DocSection[] = [
         ],
       },
       {
-        heading: '2. Download & install the official APK',
+        heading: '2. Install the Rustium launcher & download Minecraft Java',
         body: 'Always download builds from the official GitHub repository (github.com/ayumadeit/Rustium). Avoid third-party mirrors or reuploads.',
         points: [
-          'Open the downloaded APK from your browser or file manager.',
-          'Grant "Install unknown apps" permission when prompted (you can revoke it right after installing).',
-          'Launch Rustium while connected to the internet so required game files can download.',
+          'Open the downloaded APK from your browser or file manager and grant "Install unknown apps" when prompted.',
+          'Once the Rustium launcher is installed, you will be redirected to the Horizon platform.',
+          'Download Minecraft: Java Edition there (requires an active internet connection and 2.5 GB free space).',
+          'Once the download finishes, launch it from Rustium and start playing!',
         ],
       },
       {
